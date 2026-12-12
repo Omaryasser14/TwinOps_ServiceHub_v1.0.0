@@ -1,0 +1,179 @@
+# Browser validation bypassed: requests sent directly with curl. Row count is checked after each one.
+# rows before:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+### POST /api/tickets   (2026-12-12T16:08:36Z)
+# logged in as: youssef.op (operator)
+# request body: {"machineId":2,"faultType":"other","priority":"low","description":"   too short  "}
+HTTP/1.1 400 Bad Request
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 142
+ETag: W/"8e-gy4KmDjfDEh49TQhkfDovx+IJao"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Please correct the highlighted fields.","fields":{"description":"Description must be 10–500 characters (after trimming spaces)."}}
+
+# rows after:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+--------------------------------------------------
+# rows before:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+### POST /api/tickets   (2026-12-12T16:08:36Z)
+# logged in as: youssef.op (operator)
+# request body: {"machineId":999,"faultType":"other","priority":"low","description":"Unknown machine id test case."}
+HTTP/1.1 400 Bad Request
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 112
+ETag: W/"70-aMFdfTQMPT47bFbpQky4vAAzNQw"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Please correct the highlighted fields.","fields":{"machineId":"The selected machine does not exist."}}
+
+# rows after:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+--------------------------------------------------
+# rows before:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+### POST /api/tickets   (2026-12-12T16:08:36Z)
+# logged in as: youssef.op (operator)
+# request body: {"machineId":2,"faultType":"other","priority":"low","observedTempC":450,"description":"Temperature far above the allowed range."}
+HTTP/1.1 400 Bad Request
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 140
+ETag: W/"8c-KloO9TJVUOXnWzBBjX44z5IOcvI"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Please correct the highlighted fields.","fields":{"observedTempC":"Observed temperature must be a number between 0 and 400 °C."}}
+
+# rows after:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+--------------------------------------------------
+# rows before:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+### POST /api/tickets   (2026-12-12T16:08:36Z)
+# logged in as: youssef.op (operator)
+# request body: {"machineId":2,"faultType":"fire","priority":"urgent","description":"Fault type and priority not in the allowed lists."}
+HTTP/1.1 400 Bad Request
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 223
+ETag: W/"df-HezPnv7sBp6h2TcdWmO6Ms2dHKA"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Please correct the highlighted fields.","fields":{"faultType":"Fault type must be one of: overheating, under_temperature, slow_warmup, mechanical, other.","priority":"Priority must be one of: low, medium, high."}}
+
+# rows after:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+--------------------------------------------------
+# rows before:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+### POST /api/tickets   (2026-12-12T16:08:36Z)
+# logged in as: youssef.op (operator)
+# request body: {"machineId":3,"faultType":"overheating","priority":"high","description":"Duplicate of the open conveyor overheating ticket."}
+HTTP/1.1 409 Conflict
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 117
+ETag: W/"75-Jvj+88IeQp4+fmAS/uo7RCEfjTE"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Ticket #3 for this machine and fault type is still open. Add to that ticket instead.","existingTicketId":3}
+
+# rows after:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+--------------------------------------------------
+### POST /api/tickets   (2026-12-12T16:08:37Z)
+# no session cookie
+# request body: {"machineId":2,"faultType":"other","priority":"low","description":"No session at all, should be 401."}
+HTTP/1.1 401 Unauthorized
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 34
+ETag: W/"22-+AHfNiHlH/Fi4wdoLWes4pxkLvk"
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"You must be logged in."}
+

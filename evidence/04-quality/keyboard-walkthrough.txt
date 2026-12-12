@@ -1,0 +1,19 @@
+Keyboard-only walkthrough (Playwright, Chromium, 1280 px) — no mouse events used
+
+page loaded   -> focus on h1 "Log in" (the page heading receives focus on every route change)
+Tab x1  -> input#login-username "Username *" 
+Tab x1  -> input#login-password "Password *" 
+typed username and password, focus on input#login-password "Password *"
+Enter    -> logged in; URL /#/overview; focus on h1 "Line overview"
+Shift+Tab x6 -> a "Skip to main content" (skip link is the first focusable element in the document)
+Enter    -> URL /#/overview; focus on main#main "Line overviewLatest digital-twin temperature of ea" (skip link moves focus to <main>, page unchanged)
+Tab x1  -> input#ov-q "Search by machine name" 
+typed 'heat' in search -> 1 card(s) shown
+Tab x1  -> select#ov-status "Status" (status filter)
+ArrowDown on status -> value 'warning,out_of_range', 1 card(s)
+Tab x1  -> select#ov-sort "Sort by" 
+Tab x1  -> button "Refresh" 
+Tab x1  -> button "Clear" 
+Tab x1  -> a "Heating Station HTR-01" 
+Tab x1  -> a "Inspect Heating Station HTR-01" 
+Enter on 'Inspect' -> URL /#/machines/1, focus h1 "Heating Station HTR-01"

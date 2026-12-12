@@ -1,0 +1,32 @@
+{
+  "login": {
+    "violations": [],
+    "passes": 38,
+    "incomplete": []
+  },
+  "line overview": {
+    "violations": [],
+    "passes": 47,
+    "incomplete": []
+  },
+  "machine detail": {
+    "violations": [],
+    "passes": 47,
+    "incomplete": []
+  },
+  "tickets list": {
+    "violations": [],
+    "passes": 49,
+    "incomplete": []
+  },
+  "new request form": {
+    "violations": [],
+    "passes": 39,
+    "incomplete": []
+  },
+  "ticket detail (engineer)": {
+    "violations": [],
+    "passes": 38,
+    "incomplete": []
+  }
+}

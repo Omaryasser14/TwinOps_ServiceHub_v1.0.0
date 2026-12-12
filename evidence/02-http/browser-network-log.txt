@@ -1,0 +1,54 @@
+API requests made by the browser during the UI evidence run (from Playwright response events)
+
+GET    /api/auth/me  ->  200
+POST   /api/auth/login  ->  200  body={"username":"sara.op","password":"<redacted>"}
+GET    /api/machines  ->  200
+GET    /api/machines?status=warning%2Cout_of_range  ->  200
+GET    /api/machines?q=zzz&status=warning%2Cout_of_range  ->  200
+GET    /api/machines/1  ->  200
+GET    /api/auth/me  ->  200
+POST   /api/auth/login  ->  200  body={"username":"sara.op","password":"<redacted>"}
+GET    /api/machines  ->  200
+GET    /api/machines?status=warning%2Cout_of_range  ->  200
+GET    /api/machines?q=zzz&status=warning%2Cout_of_range  ->  200
+GET    /api/machines/1  ->  200
+GET    /api/auth/me  ->  200
+POST   /api/auth/login  ->  200  body={"username":"sara.op","password":"<redacted>"}
+GET    /api/machines  ->  200
+GET    /api/machines/999  ->  404
+GET    /api/machines  ->  200
+GET    /api/tickets  ->  200
+GET    /api/tickets?status=open  ->  200
+GET    /api/machines  ->  200
+POST   /api/tickets  ->  400  body={"machineId":2,"faultType":"under_temperature","priority":"medium","observedTempC":450,"description":"Mould temperature dropped below 25 °C during the second sh
+POST   /api/tickets  ->  409  body={"machineId":3,"faultType":"overheating","priority":"medium","observedTempC":43,"description":"Mould temperature dropped below 25 °C during the second shift."}
+POST   /api/tickets  ->  201  body={"machineId":2,"faultType":"under_temperature","priority":"medium","observedTempC":22.5,"description":"Mould temperature dropped below 25 °C during the second s
+GET    /api/tickets  ->  200
+GET    /api/machines  ->  200
+GET    /api/machines  ->  200
+GET    /api/tickets/5  ->  200
+GET    /api/auth/me  ->  200
+POST   /api/auth/login  ->  200  body={"username":"youssef.op","password":"<redacted>"}
+GET    /api/machines  ->  200
+GET    /api/machines  ->  200
+GET    /api/tickets  ->  200
+GET    /api/machines  ->  200
+GET    /api/auth/me  ->  200
+POST   /api/auth/login  ->  200  body={"username":"nour.eng","password":"<redacted>"}
+GET    /api/machines  ->  200
+GET    /api/tickets/5  ->  200
+PATCH  /api/tickets/5  ->  200  body={"status":"in_progress","assignToMe":true}
+PATCH  /api/tickets/5  ->  400  body={"status":"resolved","resolutionNotes":""}
+PATCH  /api/tickets/5  ->  200  body={"status":"resolved","resolutionNotes":"Mould chiller setpoint was 18 °C instead of 35 °C; corrected and verified 38 °C at the mould."}
+GET    /api/machines  ->  200
+GET    /api/auth/me  ->  200
+POST   /api/auth/login  ->  200  body={"username":"sara.op","password":"<redacted>"}
+GET    /api/machines  ->  200
+POST   /api/tickets  ->  201  body={"machineId":1,"faultType":"other","priority":"low","description":"<img src=x onerror=alert(1)><script>alert(2)</script> heater zone 1 tripped"}
+GET    /api/tickets/6  ->  200
+GET    /api/auth/me  ->  200
+POST   /api/auth/login  ->  200  body={"username":"sara.op","password":"<redacted>"}
+GET    /api/machines  ->  200
+GET    /api/machines?q=heat  ->  200
+GET    /api/machines?q=heat&status=warning%2Cout_of_range  ->  200
+GET    /api/machines/1  ->  200

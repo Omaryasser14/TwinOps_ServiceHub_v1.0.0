@@ -1,0 +1,14 @@
+Compatibility smoke check (console errors + horizontal overflow per page)
+
+Chromium (Playwright) 158.0.8127.107
+   375px: pages checked 5, console errors 0, horizontal overflow: none
+   768px: pages checked 5, console errors 0, horizontal overflow: none
+  1280px: pages checked 5, console errors 0, horizontal overflow: none
+  1920px: pages checked 5, console errors 0, horizontal overflow: none
+Google Chrome stable 158.0.8127.107
+   375px: pages checked 5, console errors 0, horizontal overflow: none
+   768px: pages checked 5, console errors 0, horizontal overflow: none
+  1280px: pages checked 5, console errors 0, horizontal overflow: none
+  1920px: pages checked 5, console errors 0, horizontal overflow: none
+
+Not run here: Firefox and Safari/WebKit (browsers not installable in this environment) -> manual check by the team.

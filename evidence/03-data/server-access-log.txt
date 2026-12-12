@@ -1,0 +1,57 @@
+TwinOps ServiceHub running at http://localhost:3000
+Database: /home/claude/twinops-servicehub/data/twinops.db
+2026-12-12T16:08:36.282Z GET /api/health 200 4.0ms anonymous
+2026-12-12T16:08:36.347Z POST /api/auth/login 200 60.5ms anonymous
+2026-12-12T16:08:36.408Z POST /api/auth/login 200 54.7ms anonymous
+2026-12-12T16:08:36.468Z POST /api/auth/login 200 53.3ms anonymous
+2026-12-12T16:08:36.479Z GET /api/machines 200 1.5ms sara.op(operator)
+2026-12-12T16:08:36.488Z GET /api/machines?status=warning 200 0.7ms sara.op(operator)
+2026-12-12T16:08:36.496Z GET /api/machines?status=warning,out_of_range&q=station 200 0.8ms sara.op(operator)
+2026-12-12T16:08:36.504Z GET /api/machines?q=zzz-no-match 200 0.7ms sara.op(operator)
+2026-12-12T16:08:36.513Z GET /api/machines/1 200 1.7ms sara.op(operator)
+2026-12-12T16:08:36.520Z GET /api/machines/999 404 1.2ms sara.op(operator)
+2026-12-12T16:08:36.528Z GET /api/machines/abc 400 0.9ms sara.op(operator)
+2026-12-12T16:08:36.536Z GET /api/tickets?status=open&priority=high 200 1.3ms sara.op(operator)
+2026-12-12T16:08:36.543Z GET /api/machines 401 0.7ms anonymous
+2026-12-12T16:08:36.580Z POST /api/tickets 201 2.2ms sara.op(operator)
+2026-12-12T16:08:36.692Z POST /api/tickets 400 1.0ms youssef.op(operator)
+2026-12-12T16:08:36.764Z POST /api/tickets 400 1.0ms youssef.op(operator)
+2026-12-12T16:08:36.833Z POST /api/tickets 400 1.0ms youssef.op(operator)
+2026-12-12T16:08:36.900Z POST /api/tickets 400 1.0ms youssef.op(operator)
+2026-12-12T16:08:36.971Z POST /api/tickets 409 1.6ms youssef.op(operator)
+2026-12-12T16:08:37.016Z POST /api/tickets 401 1.1ms anonymous
+SIGTERM received, closing server and database...
+TwinOps ServiceHub running at http://localhost:3000
+Database: /home/claude/twinops-servicehub/data/twinops.db
+2026-12-12T16:08:37.259Z GET /api/health 200 3.9ms anonymous
+2026-12-12T16:08:37.272Z GET /api/tickets/5 200 3.7ms sara.op(operator)
+2026-12-12T16:08:37.368Z GET /api/tickets/5 200 1.5ms nour.eng(engineer)
+2026-12-12T16:08:37.382Z PATCH /api/tickets/5 403 6.3ms sara.op(operator)
+2026-12-12T16:08:37.390Z PATCH /api/tickets/5 401 1.0ms anonymous
+2026-12-12T16:08:37.399Z PATCH /api/tickets/5 409 1.8ms nour.eng(engineer)
+2026-12-12T16:08:37.409Z PATCH /api/tickets/5 200 1.3ms nour.eng(engineer)
+2026-12-12T16:08:37.418Z PATCH /api/tickets/5 400 1.1ms nour.eng(engineer)
+2026-12-12T16:08:37.427Z PATCH /api/tickets/5 200 1.5ms nour.eng(engineer)
+2026-12-12T16:08:37.440Z PATCH /api/tickets/5 409 1.2ms nour.eng(engineer)
+2026-12-12T16:08:37.518Z GET /api/machines?q=forming 200 1.5ms sara.op(operator)
+2026-12-12T16:08:37.527Z POST /api/machines 403 1.2ms sara.op(operator)
+2026-12-12T16:08:37.537Z POST /api/machines 400 1.4ms nour.eng(engineer)
+2026-12-12T16:08:37.546Z POST /api/machines 201 1.2ms nour.eng(engineer)
+2026-12-12T16:08:37.592Z PUT /api/machines/4 200 1.8ms nour.eng(engineer)
+2026-12-12T16:08:37.602Z DELETE /api/machines/3 409 1.5ms nour.eng(engineer)
+2026-12-12T16:08:37.612Z DELETE /api/machines/4 204 1.0ms nour.eng(engineer)
+2026-12-12T16:08:37.621Z POST /api/tickets 201 1.5ms youssef.op(operator)
+2026-12-12T16:08:37.669Z DELETE /api/tickets/6 403 1.5ms sara.op(operator)
+2026-12-12T16:08:37.682Z DELETE /api/tickets/6 204 1.0ms youssef.op(operator)
+2026-12-12T16:08:37.692Z DELETE /api/tickets/2 409 1.0ms youssef.op(operator)
+2026-12-12T16:08:37.741Z POST /api/tickets 415 1.1ms sara.op(operator)
+2026-12-12T16:08:37.834Z POST /api/auth/login 401 54.7ms anonymous
+2026-12-12T16:08:37.893Z POST /api/auth/login 401 53.3ms anonymous
+2026-12-12T16:08:37.953Z POST /api/auth/login 401 53.6ms anonymous
+2026-12-12T16:08:38.014Z POST /api/auth/login 401 53.4ms anonymous
+2026-12-12T16:08:38.073Z POST /api/auth/login 401 53.3ms anonymous
+2026-12-12T16:08:38.081Z POST /api/auth/login 429 0.8ms anonymous
+2026-12-12T16:08:38.121Z GET /api/tickets?q=%27%3B%20DROP%20TABLE%20tickets%3B%20-- 200 1.3ms sara.op(operator)
+2026-12-12T16:08:38.160Z GET /api/machines 401 0.8ms anonymous
+2026-12-12T16:08:38.172Z POST /api/tickets 201 1.3ms sara.op(operator)
+SIGTERM received, closing server and database...

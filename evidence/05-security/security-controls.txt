@@ -1,0 +1,129 @@
+# Security headers on the HTML page
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Accept-Ranges: bytes
+Cache-Control: public, max-age=0
+Last-Modified: Sat, 12 Dec 2026 15:59:11 GMT
+ETag: W/"891-1a26afacd96"
+Content-Type: text/html; charset=UTF-8
+Content-Length: 2193
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+# CSRF control: form-encoded POST with a valid session → 415, nothing saved
+# rows before:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+HTTP/1.1 415 Unsupported Media Type
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 78
+ETag: W/"4e-n8lLWAombD8cnl58LNui9gzR2RE"
+Set-Cookie: twinops.sid=s%3AeWA5c1FXnFfMfoSRZ63mpkHq7Z06jt-5.XUR0VaV1aXlroOMXpbtpS3izZjjmjrDemqjgbP7ObsA; Path=/; Expires=Sun, 13 Dec 2026 00:08:37 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Requests that change data must use Content-Type: application/json."}
+# rows after:
+┌─────────┬─────────┐
+│ (index) │ tickets │
+├─────────┼─────────┤
+│ 0       │ 5       │
+└─────────┴─────────┘
+
+# Brute force: 5 wrong passwords then the correct one → 429
+attempt 1 → 401
+attempt 2 → 401
+attempt 3 → 401
+attempt 4 → 401
+attempt 5 → 401
+{"error":"Too many failed login attempts. Try again later."} → 429
+
+# Passwords are stored as bcrypt hashes
+┌─────────┬──────────────┬────────────┬──────────────────────────────────┐
+│ (index) │ username     │ role       │ password_hash_prefix             │
+├─────────┼──────────────┼────────────┼──────────────────────────────────┤
+│ 0       │ 'sara.op'    │ 'operator' │ '$2b$10$IP5yfFwZH3cKAqomrgDRu.…' │
+│ 1       │ 'youssef.op' │ 'operator' │ '$2b$10$IP5yfFwZH3cKAqomrgDRu.…' │
+│ 2       │ 'nour.eng'   │ 'engineer' │ '$2b$10$IP5yfFwZH3cKAqomrgDRu.…' │
+│ 3       │ 'hassan.eng' │ 'engineer' │ '$2b$10$IP5yfFwZH3cKAqomrgDRu.…' │
+└─────────┴──────────────┴────────────┴──────────────────────────────────┘
+# SQL injection attempt in a search parameter is treated as text
+### GET /api/tickets?q=%27%3B%20DROP%20TABLE%20tickets%3B%20--   (2026-12-12T16:08:38Z)
+# logged in as: sara.op (operator)
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 24
+ETag: W/"18-Gcut9qBwS7EUzR4w6Hb858ZqfE4"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:38 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:38 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"tickets":[],"count":0}
+
+┌─────────┬─────────────────────┐
+│ (index) │ tickets_still_there │
+├─────────┼─────────────────────┤
+│ 0       │ 5                   │
+└─────────┴─────────────────────┘
+# Forged session cookie
+HTTP/1.1 401 Unauthorized
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 34
+ETag: W/"22-+AHfNiHlH/Fi4wdoLWes4pxkLvk"
+Date: Sat, 12 Dec 2026 16:08:38 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"You must be logged in."}
+# Secrets are not committed
+$ git check-ignore -v .env
+.gitignore:2:.env	.env
+$ git ls-files | grep -c '^.env$'
+0
+# Stored XSS payload (rendered with textContent in the UI, see evidence/05-security/xss-rendered-as-text.png)
+### POST /api/tickets   (2026-12-12T16:08:38Z)
+# logged in as: sara.op (operator)
+# request body: {"machineId":1,"faultType":"other","priority":"low","description":"<img src=x onerror=alert(1)> heater zone 1 tripped"}
+HTTP/1.1 201 Created
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Location: /api/tickets/7
+Content-Type: application/json; charset=utf-8
+Content-Length: 437
+ETag: W/"1b5-patW2MVLY+O/C/S3qREkFjwtQME"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:38 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:38 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"ticket":{"id":7,"machineId":1,"machineName":"Heating Station HTR-01","faultType":"other","priority":"low","description":"<img src=x onerror=alert(1)> heater zone 1 tripped","observedTempC":null,"status":"open","createdBy":1,"createdByName":"Sara (Operator)","assignedTo":null,"assignedToName":null,"resolutionNotes":null,"createdAt":"2026-12-12T16:08:38.171Z","updatedAt":"2026-12-12T16:08:38.171Z","startedAt":null,"resolvedAt":null}}
+

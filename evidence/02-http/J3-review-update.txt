@@ -1,0 +1,197 @@
+# Overview count BEFORE (machine 2 open tickets) and DB row BEFORE
+┌─────────┬────┬─────────────┐
+│ (index) │ id │ openTickets │
+├─────────┼────┼─────────────┤
+│ 0       │ 2  │ 2           │
+└─────────┴────┴─────────────┘
+┌─────────┬────┬────────┬─────────────┬──────────────────┬────────────┬─────────────┐
+│ (index) │ id │ status │ assigned_to │ resolution_notes │ started_at │ resolved_at │
+├─────────┼────┼────────┼─────────────┼──────────────────┼────────────┼─────────────┤
+│ 0       │ 5  │ 'open' │ null        │ null             │ null       │ null        │
+└─────────┴────┴────────┴─────────────┴──────────────────┴────────────┴─────────────┘
+
+### GET /api/tickets/5   (2026-12-12T16:08:37Z)
+# logged in as: nour.eng (engineer)
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 465
+ETag: W/"1d1-R/BAqp2Lj4wfvaFSsA3CU/ibitM"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:37 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"ticket":{"id":5,"machineId":2,"machineName":"Forming Station FRM-01","faultType":"under_temperature","priority":"medium","description":"Mould temperature dropped below 25 °C during the second shift.","observedTempC":22.5,"status":"open","createdBy":1,"createdByName":"Sara (Operator)","assignedTo":null,"assignedToName":null,"resolutionNotes":null,"createdAt":"2026-12-12T16:08:36.580Z","updatedAt":"2026-12-12T16:08:36.580Z","startedAt":null,"resolvedAt":null}}
+
+# --- access rule ---
+### PATCH /api/tickets/5   (2026-12-12T16:08:37Z)
+# logged in as: sara.op (operator)
+# request body: {"status":"in_progress"}
+HTTP/1.1 403 Forbidden
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 58
+ETag: W/"3a-boBLR/orfrtdvK0A6tjluw0h8CA"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:37 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Only users with the engineer role can do this."}
+
+### PATCH /api/tickets/5   (2026-12-12T16:08:37Z)
+# no session cookie
+# request body: {"status":"in_progress"}
+HTTP/1.1 401 Unauthorized
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 34
+ETag: W/"22-+AHfNiHlH/Fi4wdoLWes4pxkLvk"
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"You must be logged in."}
+
+# --- business rule: cannot skip Open → Resolved ---
+### PATCH /api/tickets/5   (2026-12-12T16:08:37Z)
+# logged in as: nour.eng (engineer)
+# request body: {"status":"resolved","resolutionNotes":"Trying to skip the In progress step."}
+HTTP/1.1 409 Conflict
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 72
+ETag: W/"48-jA8JBewKWnfXEsnn6dHjVHBC6HI"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:37 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Status can only move forward one step: open → in_progress."}
+
+# --- progress ---
+### PATCH /api/tickets/5   (2026-12-12T16:08:37Z)
+# logged in as: nour.eng (engineer)
+# request body: {"status":"in_progress","assignToMe":true}
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 516
+ETag: W/"204-Nn3t62sJheHQ3iAOnip2unDpUj4"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:37 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"ticket":{"id":5,"machineId":2,"machineName":"Forming Station FRM-01","faultType":"under_temperature","priority":"medium","description":"Mould temperature dropped below 25 °C during the second shift.","observedTempC":22.5,"status":"in_progress","createdBy":1,"createdByName":"Sara (Operator)","assignedTo":3,"assignedToName":"Nour (Maintenance Engineer)","resolutionNotes":null,"createdAt":"2026-12-12T16:08:36.580Z","updatedAt":"2026-12-12T16:08:37.408Z","startedAt":"2026-12-12T16:08:37.408Z","resolvedAt":null}}
+
+# --- business rule: resolve without notes ---
+### PATCH /api/tickets/5   (2026-12-12T16:08:37Z)
+# logged in as: nour.eng (engineer)
+# request body: {"status":"resolved"}
+HTTP/1.1 400 Bad Request
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 137
+ETag: W/"89-C10VfvELQICGSF1MDmloEUxpxrc"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:37 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Resolution notes are required to resolve a ticket.","fields":{"resolutionNotes":"Describe the fix in at least 10 characters."}}
+
+# --- resolve ---
+### PATCH /api/tickets/5   (2026-12-12T16:08:37Z)
+# logged in as: nour.eng (engineer)
+# request body: {"status":"resolved","resolutionNotes":"Mould chiller setpoint was 18 °C instead of 35 °C; corrected and verified 38 °C at the mould."}
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 629
+ETag: W/"275-l9PgY7zNyNZmGWqYd16VOjCXLqY"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:37 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"ticket":{"id":5,"machineId":2,"machineName":"Forming Station FRM-01","faultType":"under_temperature","priority":"medium","description":"Mould temperature dropped below 25 °C during the second shift.","observedTempC":22.5,"status":"resolved","createdBy":1,"createdByName":"Sara (Operator)","assignedTo":3,"assignedToName":"Nour (Maintenance Engineer)","resolutionNotes":"Mould chiller setpoint was 18 °C instead of 35 °C; corrected and verified 38 °C at the mould.","createdAt":"2026-12-12T16:08:36.580Z","updatedAt":"2026-12-12T16:08:37.426Z","startedAt":"2026-12-12T16:08:37.408Z","resolvedAt":"2026-12-12T16:08:37.426Z"}}
+
+# --- business rule: Resolved → Open is refused; resolved ticket is locked ---
+### PATCH /api/tickets/5   (2026-12-12T16:08:37Z)
+# logged in as: nour.eng (engineer)
+# request body: {"status":"open"}
+HTTP/1.1 409 Conflict
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 71
+ETag: W/"47-2BD9AO0sUBeGt4KcrjPr3oZuiWA"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:37 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"This ticket is resolved and locked against further changes."}
+
+# DB row AFTER and overview count AFTER
+┌─────────┬────┬────────────┬─────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────┬────────────────────────────┬────────────────────────────┐
+│ (index) │ id │ status     │ assigned_to │ resolution_notes                                                                                │ started_at                 │ resolved_at                │
+├─────────┼────┼────────────┼─────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────┼────────────────────────────┤
+│ 0       │ 5  │ 'resolved' │ 3           │ 'Mould chiller setpoint was 18 °C instead of 35 °C; corrected and verified 38 °C at the mould.' │ '2026-12-12T16:08:37.408Z' │ '2026-12-12T16:08:37.426Z' │
+└─────────┴────┴────────────┴─────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────┴────────────────────────────┴────────────────────────────┘
+┌─────────┬────┬─────────────┐
+│ (index) │ id │ openTickets │
+├─────────┼────┼─────────────┤
+│ 0       │ 2  │ 1           │
+└─────────┴────┴─────────────┘
+### GET /api/machines?q=forming   (2026-12-12T16:08:37Z)
+# logged in as: sara.op (operator)
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 340
+ETag: W/"154-DN5ulCq202eplpqx0buqlNMTecA"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:37 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"machines":[{"id":2,"name":"Forming Station FRM-01","type":"forming","minTempC":25,"maxTempC":60,"active":true,"latestTempC":41,"latestRecordedAt":"2026-12-12T16:08:35.962Z","status":"normal","openTickets":1,"createdAt":"2026-11-12T16:08:35.962Z","updatedAt":"2026-11-12T16:08:35.962Z"}],"count":1,"generatedAt":"2026-12-12T16:08:37.517Z"}
+

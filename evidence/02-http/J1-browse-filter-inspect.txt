@@ -1,0 +1,161 @@
+### GET /api/machines   (2026-12-12T16:08:36Z)
+# logged in as: sara.op (operator)
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 904
+ETag: W/"388-6FoJ/Air5ZrSQz9SxO8Hx2Bkpjw"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"machines":[{"id":2,"name":"Forming Station FRM-01","type":"forming","minTempC":25,"maxTempC":60,"active":true,"latestTempC":41,"latestRecordedAt":"2026-12-12T16:08:35.962Z","status":"normal","openTickets":1,"createdAt":"2026-11-12T16:08:35.962Z","updatedAt":"2026-11-12T16:08:35.962Z"},{"id":1,"name":"Heating Station HTR-01","type":"heating","minTempC":145,"maxTempC":175,"active":true,"latestTempC":172.4,"latestRecordedAt":"2026-12-12T16:08:35.962Z","status":"warning","openTickets":1,"createdAt":"2026-11-12T16:08:35.962Z","updatedAt":"2026-11-12T16:08:35.962Z"},{"id":3,"name":"Output Conveyor CNV-01","type":"cooling","minTempC":15,"maxTempC":40,"active":true,"latestTempC":43.6,"latestRecordedAt":"2026-12-12T16:08:35.962Z","status":"out_of_range","openTickets":1,"createdAt":"2026-11-12T16:08:35.962Z","updatedAt":"2026-11-12T16:08:35.962Z"}],"count":3,"generatedAt":"2026-12-12T16:08:36.478Z"}
+
+### GET /api/machines?status=warning   (2026-12-12T16:08:36Z)
+# logged in as: sara.op (operator)
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 346
+ETag: W/"15a-rH7+zppHCGHrypvuxLFcbXJeVQk"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"machines":[{"id":1,"name":"Heating Station HTR-01","type":"heating","minTempC":145,"maxTempC":175,"active":true,"latestTempC":172.4,"latestRecordedAt":"2026-12-12T16:08:35.962Z","status":"warning","openTickets":1,"createdAt":"2026-11-12T16:08:35.962Z","updatedAt":"2026-11-12T16:08:35.962Z"}],"count":1,"generatedAt":"2026-12-12T16:08:36.487Z"}
+
+### GET /api/machines?status=warning,out_of_range&q=station   (2026-12-12T16:08:36Z)
+# logged in as: sara.op (operator)
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 346
+ETag: W/"15a-6PpqTG/gqXztmn5ZmbJBLj/gdSY"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"machines":[{"id":1,"name":"Heating Station HTR-01","type":"heating","minTempC":145,"maxTempC":175,"active":true,"latestTempC":172.4,"latestRecordedAt":"2026-12-12T16:08:35.962Z","status":"warning","openTickets":1,"createdAt":"2026-11-12T16:08:35.962Z","updatedAt":"2026-11-12T16:08:35.962Z"}],"count":1,"generatedAt":"2026-12-12T16:08:36.496Z"}
+
+### GET /api/machines?q=zzz-no-match   (2026-12-12T16:08:36Z)
+# logged in as: sara.op (operator)
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 66
+ETag: W/"42-Izgn5ww+Dfru73CIn+HyZdX7JsE"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"machines":[],"count":0,"generatedAt":"2026-12-12T16:08:36.504Z"}
+
+### GET /api/machines/1   (2026-12-12T16:08:36Z)
+# logged in as: sara.op (operator)
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 2767
+ETag: W/"acf-ZeJAb+221P+JLikPNhfz0tMzNYg"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"machine":{"id":1,"name":"Heating Station HTR-01","type":"heating","minTempC":145,"maxTempC":175,"active":true,"latestTempC":172.4,"latestRecordedAt":"2026-12-12T16:08:35.962Z","status":"warning","openTickets":1,"createdAt":"2026-11-12T16:08:35.962Z","updatedAt":"2026-11-12T16:08:35.962Z"},"readings":[{"id":88,"temperatureC":172.4,"recordedAt":"2026-12-12T16:08:35.962Z","source":"seed","status":"warning"},{"id":85,"temperatureC":171.7,"recordedAt":"2026-12-12T16:06:35.962Z","source":"seed","status":"normal"},{"id":82,"temperatureC":172.1,"recordedAt":"2026-12-12T16:04:35.962Z","source":"seed","status":"warning"},{"id":79,"temperatureC":171.2,"recordedAt":"2026-12-12T16:02:35.962Z","source":"seed","status":"normal"},{"id":76,"temperatureC":170.1,"recordedAt":"2026-12-12T16:00:35.962Z","source":"seed","status":"normal"},{"id":73,"temperatureC":170.3,"recordedAt":"2026-12-12T15:58:35.962Z","source":"seed","status":"normal"},{"id":70,"temperatureC":170.4,"recordedAt":"2026-12-12T15:56:35.962Z","source":"seed","status":"normal"},{"id":67,"temperatureC":169.2,"recordedAt":"2026-12-12T15:54:35.962Z","source":"seed","status":"normal"},{"id":64,"temperatureC":168.4,"recordedAt":"2026-12-12T15:52:35.962Z","source":"seed","status":"normal"},{"id":61,"temperatureC":168.9,"recordedAt":"2026-12-12T15:50:35.962Z","source":"seed","status":"normal"},{"id":58,"temperatureC":168.6,"recordedAt":"2026-12-12T15:48:35.962Z","source":"seed","status":"normal"},{"id":55,"temperatureC":167.3,"recordedAt":"2026-12-12T15:46:35.962Z","source":"seed","status":"normal"},{"id":52,"temperatureC":166.9,"recordedAt":"2026-12-12T15:44:35.962Z","source":"seed","status":"normal"},{"id":49,"temperatureC":167.4,"recordedAt":"2026-12-12T15:42:35.962Z","source":"seed","status":"normal"},{"id":46,"temperatureC":166.6,"recordedAt":"2026-12-12T15:40:35.962Z","source":"seed","status":"normal"},{"id":43,"temperatureC":165.4,"recordedAt":"2026-12-12T15:38:35.962Z","source":"seed","status":"normal"},{"id":40,"temperatureC":165.5,"recordedAt":"2026-12-12T15:36:35.962Z","source":"seed","status":"normal"},{"id":37,"temperatureC":165.7,"recordedAt":"2026-12-12T15:34:35.962Z","source":"seed","status":"normal"},{"id":34,"temperatureC":164.6,"recordedAt":"2026-12-12T15:32:35.962Z","source":"seed","status":"normal"},{"id":31,"temperatureC":163.7,"recordedAt":"2026-12-12T15:30:35.962Z","source":"seed","status":"normal"}],"tickets":[{"id":4,"faultType":"overheating","priority":"medium","status":"open","createdAt":"2026-12-12T15:58:35.962Z","resolvedAt":null,"createdByName":"Sara (Operator)"},{"id":1,"faultType":"slow_warmup","priority":"high","status":"resolved","createdAt":"2026-12-09T16:08:35.962Z","resolvedAt":"2026-12-10T16:08:35.962Z","createdByName":"Sara (Operator)"}]}
+
+### GET /api/machines/999   (2026-12-12T16:08:36Z)
+# logged in as: sara.op (operator)
+HTTP/1.1 404 Not Found
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 29
+ETag: W/"1d-TEkrC1DOvUoJRiiJbgVmoq0rVhI"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Machine not found"}
+
+### GET /api/machines/abc   (2026-12-12T16:08:36Z)
+# logged in as: sara.op (operator)
+HTTP/1.1 400 Bad Request
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 50
+ETag: W/"32-+EfZ6jYKXnCYOJNR/WqilxwIrNk"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Machine id must be a positive integer."}
+
+### GET /api/tickets?status=open&priority=high   (2026-12-12T16:08:36Z)
+# logged in as: sara.op (operator)
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 488
+ETag: W/"1e8-aAiq42qh5G31aJeAcfWpi44x3js"
+Set-Cookie: twinops.sid=<redacted>; Path=/; Expires=Sun, 13 Dec 2026 00:08:36 GMT; HttpOnly; SameSite=Lax
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"tickets":[{"id":3,"machineId":3,"machineName":"Output Conveyor CNV-01","faultType":"overheating","priority":"high","description":"Output conveyor area reading above 40 °C; stacked lids are sticking together.","observedTempC":43.1,"status":"open","createdBy":2,"createdByName":"Youssef (Operator)","assignedTo":null,"assignedToName":null,"resolutionNotes":null,"createdAt":"2026-12-12T15:43:35.962Z","updatedAt":"2026-12-12T15:43:35.962Z","startedAt":null,"resolvedAt":null}],"count":1}
+
+### GET /api/machines   (2026-12-12T16:08:36Z)
+# no session cookie
+HTTP/1.1 401 Unauthorized
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Content-Type: application/json; charset=utf-8
+Content-Length: 34
+ETag: W/"22-+AHfNiHlH/Fi4wdoLWes4pxkLvk"
+Date: Sat, 12 Dec 2026 16:08:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"You must be logged in."}
+

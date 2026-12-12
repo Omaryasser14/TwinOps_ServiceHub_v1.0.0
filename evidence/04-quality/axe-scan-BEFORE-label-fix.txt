@@ -1,0 +1,9 @@
+axe-core scan (WCAG 2.0/2.1 A + AA + best-practice), Chromium
+
+login                        violations: 0   rules passed: 38   needs manual review: -
+line overview                violations: 1   rules passed: 47   needs manual review: -
+    - [serious] label-content-name-mismatch: Elements must have their visible text as part of their accessible name (3 element(s))
+machine detail               violations: 0   rules passed: 47   needs manual review: -
+tickets list                 violations: 0   rules passed: 49   needs manual review: -
+new request form             violations: 0   rules passed: 39   needs manual review: -
+ticket detail (engineer)     violations: 0   rules passed: 38   needs manual review: -
