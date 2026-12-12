@@ -13,7 +13,7 @@
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "simulate": "node scripts/simulator.js",
-    "test": "node --test --test-concurrency=1 test/"
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"test/*.test.js\""
   },
   "license": "UNLICENSED",
   "dependencies": {
