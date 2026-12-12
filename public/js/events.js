@@ -215,6 +215,13 @@ function onReset(e) {
 }
 
 async function onClick(e) {
+  // Defect D3 fix: the skip link's href="#main" changed location.hash, which the hash router
+  // treated as an unknown page. Move focus to <main> without touching the URL instead.
+  if (e.target.closest('.skip-link')) {
+    e.preventDefault();
+    document.getElementById('main').focus();
+    return;
+  }
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
   const action = btn.dataset.action;
