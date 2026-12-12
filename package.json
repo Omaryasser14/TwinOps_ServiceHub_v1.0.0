@@ -5,7 +5,7 @@
   "main": "server/index.js",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "setup": "node scripts/setup-env.js && node scripts/seed.js",

@@ -9,14 +9,14 @@ Monitoring and maintenance portal for a **hybrid digital twin of a plastic therm
 
 ## Prerequisites
 
-- Node.js 20 or newer (tested on Node 22.23) and npm
+- Node.js 22 or newer (LTS; tested on Node 22.23 / npm 10.9) — better-sqlite3 13 requires Node 22+
 - No database server is needed: data lives in one SQLite file, `data/twinops.db`
 - Optional, only to regenerate evidence: Python 3 with Playwright (`pip install playwright && python -m playwright install chromium`), bash and curl
 
 ## Setup and run (tested)
 
 ```bash
-npm install          # installs dependencies (better-sqlite3 and bcrypt ship prebuilt binaries)
+npm install          # uses the prebuilt binaries bundled in better-sqlite3 and bcrypt (no C++ tools needed, see .npmrc)
 npm run setup        # creates .env with random secrets, then seeds the database
 npm start            # http://localhost:3000
 ```
@@ -28,6 +28,10 @@ npm run simulate                       # posts a reading for every machine every
 npm run simulate -- --once             # a single round
 npm run simulate -- --drift heating    # push the heater upward to watch Warning → Out of range
 ```
+
+**Troubleshooting:** `Error: Cannot find module …` → run `npm install` in the project folder; port in use → set `PORT=3001` in `.env`;
+"SESSION_SECRET is missing" → run `npm run setup`; simulator 401 → the simulator must use the same `.env` as the server
+(close terminals that exported an old `SIM_API_KEY`).
 
 Other commands: `npm test` (58 automated tests), `npm run seed` (reset the demo data),
 `node scripts/db-query.js "SELECT * FROM tickets"` (read-only SQL for demos and evidence).

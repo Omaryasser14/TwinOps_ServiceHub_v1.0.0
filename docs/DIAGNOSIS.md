@@ -47,6 +47,17 @@ Evidence for every case is in `evidence/06-diagnosis/` (or the folder named belo
 - **Root cause:** `href="#main"` changes `location.hash`; the hash router treated `#main` as an unknown route.
 - **Fix:** a click handler on `.skip-link` prevents the navigation and focuses `<main>` (`D3-after.txt`, `D3-after-skip-link-fixed.png`).
 
+## D4 — Fresh clone could not install (setup defect, fixed)
+
+- **Symptom:** in a clean clone, `npm install` failed with `gyp ERR! … 403 downloading node-v22.23.5-headers.tar.gz` in
+  `node_modules/better-sqlite3`; every later command failed with `Cannot find module`. The original working copy had installed fine.
+- **Root cause:** better-sqlite3 13 bundles prebuilt binaries and sets `"gypfile": false`, but when npm installs from
+  `package-lock.json` it does not see that flag, finds `binding.gyp` and runs `node-gyp rebuild`, which needs C++ build tools and
+  Node headers (most student Windows laptops have neither).
+- **Fix:** project `.npmrc` with `ignore-scripts=true`; both native packages load their bundled prebuilt binary at runtime.
+  Re-test from a fresh clone: install, setup, start, login, simulator and 58/58 tests pass (`evidence/04-quality/fresh-clone-setup-test.txt`).
+- **Lesson:** "works on my machine" was not evidence; only the fresh-clone test found this.
+
 ## A11y-1 — axe "label-content-name-mismatch" (fixed)
 
 - `evidence/04-quality/axe-scan-BEFORE-label-fix.txt`: 3 "Report fault" links had `aria-label="Report a fault on …"`, which does not

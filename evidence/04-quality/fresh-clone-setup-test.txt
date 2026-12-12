@@ -1,0 +1,25 @@
+# Fresh-clone setup test (2026-12-12T16:18:49Z, Node v22.23.5, npm 10.9.9, Linux x86_64)
+$ git clone <repo> twinops-servicehub && cd twinops-servicehub
+$ npm install
+
+found 0 vulnerabilities
+$ npm run setup
+Created .env with random SESSION_SECRET, SIM_API_KEY and DEMO_PASSWORD.
+Seeded database: /tmp/fresh/data/twinops.db { users: 4, machines: 3, readings: 90, tickets: 4 }
+Demo accounts: sara.op, youssef.op (operators); nour.eng, hassan.eng (engineers).
+Password for all demo accounts: the DEMO_PASSWORD value in your .env file.
+$ npm start   (in the background)
+TwinOps ServiceHub running at http://localhost:3000
+Database: /tmp/fresh/data/twinops.db
+$ curl http://localhost:3000/api/health
+{"ok":true,"time":"2026-12-12T16:18:52.082Z"}
+$ curl -X POST http://localhost:3000/api/auth/login  (nour.eng / DEMO_PASSWORD)
+{"user":{"id":3,"username":"nour.eng","displayName":"Nour (Maintenance Engineer)","role":"engineer"}}  -> HTTP 200
+$ npm run simulate -- --once
+6:18:52 PM  Heating Station HTR-01      170.4 °C  -> normal
+6:18:52 PM  Forming Station FRM-01       39.5 °C  -> normal
+6:18:52 PM  Output Conveyor CNV-01       41.5 °C  -> out_of_range
+$ npm test
+ℹ tests 58
+ℹ pass 58
+ℹ fail 0
