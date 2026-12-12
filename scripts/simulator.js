@@ -33,6 +33,9 @@ async function postJson(url, body) {
 async function machines() {
   // The simulator has no user session; it uses the key-protected read-only list.
   const res = await fetch(`${baseUrl}/api/sim/machines`, { headers: { 'X-Sim-Key': config.simApiKey } });
+  if (res.status === 401) {
+    throw new Error('401 Unauthorized: SIM_API_KEY does not match the server. Use the value from the same .env file the server reads.');
+  }
   if (!res.ok) throw new Error(`Cannot list machines: ${res.status}`);
   return (await res.json()).machines;
 }
@@ -65,7 +68,8 @@ async function tick() {
     console.log(`Posting every ${intervalSec}s to ${baseUrl}. Press Ctrl+C to stop.`);
     setInterval(() => tick().catch((e) => console.error('Simulator error:', e.message)), intervalSec * 1000);
   } catch (err) {
-    console.error('Simulator error:', err.message, `(is the server running at ${baseUrl}?)`);
+    const hint = /fetch failed|ECONNREFUSED/.test(err.message) ? ` (is the server running at ${baseUrl}?)` : '';
+    console.error('Simulator error:', err.message + hint);
     process.exitCode = 1;
   }
 })();

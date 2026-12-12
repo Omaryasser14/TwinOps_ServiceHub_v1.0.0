@@ -1,0 +1,7 @@
+$ SIM_API_KEY=<old key> npm run simulate -- --once
+Simulator error: 401 Unauthorized: SIM_API_KEY does not match the server. Use the value from the same .env file the server reads.
+
+$ npm run simulate -- --once   (key from the server's .env)
+6:07:05 PM  Heating Station HTR-01      172.3 °C  -> warning
+6:07:05 PM  Forming Station FRM-01       42.2 °C  -> normal
+6:07:05 PM  Output Conveyor CNV-01       41.6 °C  -> out_of_range

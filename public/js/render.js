@@ -264,6 +264,7 @@ const VIEWS = {
             h('h2', { id: 'cond-h' }, 'Current condition'),
             h('div', { class: 'card-top' }, h('div', { class: 'temp-big' }, fmtTemp(m.latestTempC)), statusBadge(m.status)),
             bandBar(m),
+            staleNote(m),
             h('dl', { class: 'meta-list' },
               h('dt', {}, 'Last reading'), h('dd', {}, m.latestRecordedAt ? `${fmtDateTime(m.latestRecordedAt)} (${fmtAgo(m.latestRecordedAt)})` : 'No readings yet'),
               h('dt', {}, 'Open tickets'), h('dd', {}, String(m.openTickets)),
@@ -429,6 +430,13 @@ function bandBar(m) {
     h('span', { class: 'band-marker', style: `left:${pct.toFixed(1)}%` }));
 }
 
+const STALE_MS = 5 * 60 * 1000;
+/** True when the twin feed has not delivered a reading for 5 minutes (status may be out of date). */
+export const isStale = (m) => Boolean(m.latestRecordedAt) && Date.now() - new Date(m.latestRecordedAt).getTime() > STALE_MS;
+const staleNote = (m) => (isStale(m)
+  ? h('p', { class: 'stale-note', role: 'note' }, `No new reading for ${fmtAgo(m.latestRecordedAt).replace(' ago', '')}. Status may be out of date: check the twin feed.`)
+  : null);
+
 function machineCard(m) {
   return h('li', { class: `machine-card status-${m.status}` },
     h('div', { class: 'card-top' },
@@ -436,6 +444,7 @@ function machineCard(m) {
       statusBadge(m.status)),
     h('div', { class: 'temp-big' }, fmtTemp(m.latestTempC).replace(' °C', ''), m.latestTempC === null ? null : h('small', {}, ' °C')),
     bandBar(m),
+    staleNote(m),
     h('dl', { class: 'meta-list' },
       h('dt', {}, 'Safe band'), h('dd', {}, `${m.minTempC}–${m.maxTempC} °C`),
       h('dt', {}, 'Type'), h('dd', {}, TYPE_LABEL[m.type] + (m.active ? '' : ' (inactive)')),

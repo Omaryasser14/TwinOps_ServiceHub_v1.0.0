@@ -12,6 +12,18 @@ const { securityHeaders, requireJsonForWrites } = require('./middleware/security
  * Builds the Express application around an open better-sqlite3 database.
  * Kept separate from server start-up so tests can create an app on a temporary database.
  */
+/** One line per API request: time, method, path, status, duration, user. Added for diagnosis D2. */
+function requestLogger(req, res, next) {
+  if (!req.path.startsWith('/api/')) return next();
+  const start = process.hrtime.bigint();
+  res.on('finish', () => {
+    const ms = Number(process.hrtime.bigint() - start) / 1e6;
+    const who = req.user ? `${req.user.username}(${req.user.role})` : (req.get('X-Sim-Key') ? 'simulator-key' : 'anonymous');
+    console.log(`${new Date().toISOString()} ${req.method} ${req.originalUrl} ${res.statusCode} ${ms.toFixed(1)}ms ${who}`);
+  });
+  next();
+}
+
 function createApp(db, options = {}) {
   const sessionSecret = options.sessionSecret || config.sessionSecret;
   if (!sessionSecret || sessionSecret.length < 16) {
@@ -22,6 +34,7 @@ function createApp(db, options = {}) {
   app.disable('x-powered-by');
   app.set('trust proxy', false);
   app.use(securityHeaders);
+  if (options.logRequests ?? config.logRequests) app.use(requestLogger);
 
   app.use('/api', express.json({ limit: '20kb' }));
   app.use(session({

@@ -16,7 +16,7 @@ function setup() {
   const file = path.join(dir, 'test.db');
   const db = openDatabase(file);
   seed(db, { demoPassword: PASSWORD, bcryptRounds: 4 });
-  const app = createApp(db, { sessionSecret: SESSION_SECRET });
+  const app = createApp(db, { sessionSecret: SESSION_SECRET, logRequests: false });
   return {
     db, app, file, dir,
     /** Returns a supertest agent that keeps the session cookie after logging in as `username`. */

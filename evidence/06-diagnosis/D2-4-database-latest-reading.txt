@@ -1,0 +1,9 @@
+$ sqlite3 data/twinops.db "SELECT m.name, MAX(r.recorded_at) AS latest, COUNT(*) AS readings FROM readings r JOIN machines m ON m.id=r.machine_id GROUP BY m.id;"
+(queried at 2026-12-12T16:07:04Z)
+┌─────────┬──────────────────────────┬────────────────────────────┬──────────┐
+│ (index) │ name                     │ latest                     │ readings │
+├─────────┼──────────────────────────┼────────────────────────────┼──────────┤
+│ 0       │ 'Heating Station HTR-01' │ '2026-12-12T15:54:50.684Z' │ 30       │
+│ 1       │ 'Forming Station FRM-01' │ '2026-12-12T15:54:50.684Z' │ 30       │
+│ 2       │ 'Output Conveyor CNV-01' │ '2026-12-12T15:54:50.684Z' │ 30       │
+└─────────┴──────────────────────────┴────────────────────────────┴──────────┘
