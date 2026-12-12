@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TwinOps ServiceHub: machine condition and maintenance requests for the thermoforming line digital twin.">
+  <title>TwinOps ServiceHub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f4c5c'/%3E%3Cpath d='M8 20h16M10 12h12' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/overview" aria-label="TwinOps ServiceHub home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text"><strong>TwinOps</strong> ServiceHub</span>
+      </a>
+      <nav class="main-nav" aria-label="Main" hidden>
+        <ul>
+          <li><a href="#/overview" data-nav="overview">Line overview</a></li>
+          <li><a href="#/tickets" data-nav="tickets">Tickets</a></li>
+          <li><a href="#/tickets/new" data-nav="ticket-new">New request</a></li>
+        </ul>
+      </nav>
+      <div class="user-box" hidden>
+        <span class="user-name" id="user-name"></span>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="logout">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Announcements for screen readers (route changes, results, form outcomes) -->
+  <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main" class="container" tabindex="-1">
+    <noscript><p class="notice notice-error">TwinOps ServiceHub needs JavaScript enabled.</p></noscript>
+    <p class="loading-line">Loading…</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>TwinOps ServiceHub · Thermoforming line digital twin · CSE362c / CSE5531 Fall 2026 · Team 231487</p>
+    </div>
+  </footer>
+</body>
+</html>
