@@ -452,7 +452,7 @@ function machineCard(m) {
       h('dt', {}, 'Last reading'), h('dd', {}, m.latestRecordedAt ? fmtAgo(m.latestRecordedAt) : '—')),
     h('div', { class: 'btn-row' },
       h('a', { class: 'btn btn-secondary btn-sm', href: `#/machines/${m.id}`, 'aria-label': `Inspect ${m.name}` }, 'Inspect'),
-      m.active ? h('a', { class: 'btn btn-ghost btn-sm', href: `#/tickets/new?machine=${m.id}`, 'aria-label': `Report a fault on ${m.name}` }, 'Report fault') : null));
+      m.active ? h('a', { class: 'btn btn-ghost btn-sm', href: `#/tickets/new?machine=${m.id}`, 'aria-label': `Report fault on ${m.name}` }, 'Report fault') : null));
 }
 
 function readingsTable(readings) {
