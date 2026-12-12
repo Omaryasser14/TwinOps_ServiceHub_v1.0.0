@@ -1,0 +1,15 @@
+digraph W {
+  rankdir=LR; bgcolor="white"; pad=0.25;
+  node [fontname="Helvetica", fontsize=11, style="rounded,filled", shape=box, penwidth=1.3];
+  edge [fontname="Helvetica", fontsize=9];
+  start [shape=point, width=0.15, color="#14212b"];
+  open [label="Open", fillcolor="#e5eefb", color="#1f4e8c"];
+  prog [label="In progress", fillcolor="#fff1cf", color="#7a4a00"];
+  res [label="Resolved\n(locked)", fillcolor="#e4f4e9", color="#1d6b3a"];
+  gone [label="Cancelled\n(row deleted)", fillcolor="#eceff2", color="#4a5a66"];
+  start -> open [label="POST /api/tickets\nany logged-in user\n(no duplicate open fault → else 409)"];
+  open -> prog [label="PATCH status=in_progress\nengineer only (else 403/401)\nauto-assigns engineer"];
+  prog -> res [label="PATCH status=resolved\nengineer + notes ≥ 10 chars (else 400)\nsets resolved_at"];
+  open -> gone [label="DELETE by creator\nonly while Open", style=dashed];
+  res -> open [label="any change → 409", style=dotted, color="#a11d1d", fontcolor="#a11d1d", constraint=false];
+}

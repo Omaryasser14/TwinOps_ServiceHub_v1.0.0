@@ -1,0 +1,30 @@
+digraph ER {
+  rankdir=LR; bgcolor="white"; pad=0.3; nodesep=0.5;
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, color="#4a5a66", arrowhead=crow, arrowtail=tee, dir=both];
+  users [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#0f4c5c"><font color="white"><b>users</b></font></td></tr>
+    <tr><td align="left">id PK</td></tr><tr><td align="left">username UNIQUE</td></tr><tr><td align="left">display_name</td></tr>
+    <tr><td align="left">role (operator | engineer)</td></tr><tr><td align="left">password_hash (bcrypt)</td></tr><tr><td align="left">created_at</td></tr></table>>];
+  machines [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#0f4c5c"><font color="white"><b>machines</b></font></td></tr>
+    <tr><td align="left">id PK</td></tr><tr><td align="left">name UNIQUE</td></tr><tr><td align="left">type</td></tr>
+    <tr><td align="left">min_temp_c · max_temp_c (min &lt; max)</td></tr><tr><td align="left">active</td></tr><tr><td align="left">created_at · updated_at</td></tr></table>>];
+  readings [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#0f4c5c"><font color="white"><b>readings</b></font></td></tr>
+    <tr><td align="left">id PK</td></tr><tr><td align="left">machine_id FK (cascade)</td></tr><tr><td align="left">temperature_c</td></tr>
+    <tr><td align="left">recorded_at</td></tr><tr><td align="left">source (seed | simulator | manual)</td></tr></table>>];
+  tickets [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#0f4c5c"><font color="white"><b>tickets</b></font></td></tr>
+    <tr><td align="left">id PK</td></tr><tr><td align="left">machine_id FK (cascade)</td></tr><tr><td align="left">fault_type · priority</td></tr>
+    <tr><td align="left">description · observed_temp_c</td></tr><tr><td align="left">status (open | in_progress | resolved)</td></tr>
+    <tr><td align="left">created_by FK · assigned_to FK</td></tr><tr><td align="left">resolution_notes</td></tr>
+    <tr><td align="left">created_at · updated_at · started_at · resolved_at</td></tr>
+    <tr><td align="left" bgcolor="#fff1cf">UNIQUE (machine_id, fault_type) WHERE status &lt;&gt; 'resolved'</td></tr></table>>];
+  sessions [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#4a5a66"><font color="white"><b>sessions</b></font></td></tr>
+    <tr><td align="left">sid PK · sess (JSON) · expires</td></tr></table>>];
+  machines -> readings [label="1 : N"];
+  machines -> tickets [label="1 : N"];
+  users -> tickets [label="creates / assigned"];
+}

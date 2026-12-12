@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; pad=0.3; nodesep=0.4; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#0f4c5c", fillcolor="#e3f0f2", penwidth=1.3];
+  edge [fontname="Helvetica", fontsize=9, color="#4a5a66"];
+
+  subgraph cluster_browser { label="Browser (vanilla JS ES modules)"; fontname="Helvetica-Bold"; fontsize=11; color="#9aa9b4"; style="rounded,dashed";
+    ui [label="index.html + styles.css\nsemantic HTML, responsive CSS"];
+    events [label="events.js\nrouter + event handlers"];
+    state [label="state.js\nsingle state + selectors"];
+    render [label="render.js\nDOM via textContent"];
+    apijs [label="api.js\nfetch wrapper"];
+    ui -> events [label="user events"]; events -> state [label="setState"]; state -> render [label="subscribe"]; render -> ui [label="DOM"];
+    events -> apijs;
+  }
+
+  subgraph cluster_server { label="Node.js + Express server"; fontname="Helvetica-Bold"; fontsize=11; color="#9aa9b4"; style="rounded,dashed";
+    mw [label="Middleware\nsecurity headers · JSON-only writes\nsession · loadUser · access log"];
+    routes [label="Routes\n/api/auth · /api/machines\n/api/tickets · /api/sim"];
+    val [label="validation.js · status.js\nbusiness rules"];
+    mw -> routes -> val;
+  }
+
+  db [shape=cylinder, label="SQLite file\ndata/twinops.db\nusers · machines · readings\ntickets · sessions", fillcolor="#fff1cf", color="#7a4a00"];
+  sim [label="Twin simulator\nscripts/simulator.js", fillcolor="#eceff2", color="#4a5a66"];
+
+  apijs -> mw [label="JSON over HTTP\n+ session cookie"];
+  routes -> db [label="parameterised SQL\n(better-sqlite3)"];
+  sim -> mw [label="POST readings\nX-Sim-Key"];
+}
