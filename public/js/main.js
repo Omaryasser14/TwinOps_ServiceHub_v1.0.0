@@ -10,9 +10,9 @@ bindEvents();
 (async function start() {
   try {
     const { user } = await api.me();
-    setState({ user });
+    setState({ user }); // null when not logged in
   } catch {
-    setState({ user: null }); // 401 → not logged in
+    setState({ user: null });
   }
   await onRouteChange();
   // Expose state for debugging in DevTools only (read-only snapshot getter).

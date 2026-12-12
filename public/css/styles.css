@@ -166,7 +166,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
 .temp-big { font-size: 2rem; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .temp-big small { font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
-.band-bar { position: relative; height: 10px; background: linear-gradient(90deg, var(--bad-bg) 0 10%, var(--warn-bg) 10% 20%, var(--ok-bg) 20% 80%, var(--warn-bg) 80% 90%, var(--bad-bg) 90% 100%); border-radius: 999px; border: 1px solid var(--line); }
+.band-bar { position: relative; height: 10px; /* bar spans [min - 25% width, max + 25% width]: band = 16.67%–83.33%, warning zones = 10% of band */
+  background: linear-gradient(90deg, var(--bad-bg) 0 16.67%, var(--warn-bg) 16.67% 23.33%, var(--ok-bg) 23.33% 76.67%, var(--warn-bg) 76.67% 83.33%, var(--bad-bg) 83.33% 100%); border-radius: 999px; border: 1px solid var(--line); }
 .band-marker { position: absolute; top: -4px; width: 4px; height: 16px; background: var(--ink); border-radius: 2px; transform: translateX(-2px); }
 .meta-list { display: grid; grid-template-columns: auto 1fr; gap: .15rem .75rem; margin: 0; font-size: .92rem; }
 .meta-list dt { color: var(--ink-soft); }

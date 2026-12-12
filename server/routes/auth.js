@@ -48,10 +48,8 @@ module.exports = function authRoutes(db) {
     });
   });
 
-  router.get('/me', (req, res, next) => {
-    if (!req.user) return next(new HttpError(401, 'Not logged in.'));
-    res.json({ user: req.user });
-  });
+  // Returns the current user, or { user: null } when not logged in (avoids a console error on first load).
+  router.get('/me', (req, res) => res.json({ user: req.user || null }));
 
   return router;
 };

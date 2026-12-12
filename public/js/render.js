@@ -37,6 +37,9 @@ export function h(tag, attrs = {}, ...children) {
     else if (k === 'text') el.textContent = v;
     else if (k === 'value') el.value = v;
     else if (k === 'checked' || k === 'selected' || k === 'disabled') el[k] = Boolean(v);
+    // Defect D1 fix: the CSP (style-src 'self') blocks style="" attributes, so inline styles
+    // must be applied through the CSSOM (el.style), which CSP allows.
+    else if (k === 'style') el.style.cssText = v;
     else el.setAttribute(k, v === true ? '' : String(v));
   }
   for (const child of children.flat()) {
