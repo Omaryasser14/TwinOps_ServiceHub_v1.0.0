@@ -21,8 +21,14 @@ function securityHeaders(_req, res, next) {
  * which this server never approves. Combined with SameSite=Lax session cookies.
  */
 function requireJsonForWrites(req, _res, next) {
-  const unsafe = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
-  if (unsafe && !req.is('application/json')) {
+  const contentType = req.get('Content-Type') || '';
+  const isJson = /^application\/json\b/i.test(contentType);
+  // POST/PUT/PATCH must declare JSON even when the body is empty (req.is() returns null for empty bodies,
+  // so the header is checked directly). DELETE cannot be sent by a cross-site form at all,
+  // so it only has to avoid declaring a non-JSON body.
+  const needsJson = ['POST', 'PUT', 'PATCH'].includes(req.method);
+  const badDelete = req.method === 'DELETE' && contentType && !isJson;
+  if ((needsJson && !isJson) || badDelete) {
     return next(new HttpError(415, 'Requests that change data must use Content-Type: application/json.'));
   }
   next();
